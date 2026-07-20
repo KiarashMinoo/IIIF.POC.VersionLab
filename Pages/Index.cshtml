@@ -1,0 +1,100 @@
+@page
+@model IndexModel
+@using IIIF.Manifests.Serializer
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>IIIF Version Lab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root { --bg: #f7f7f8; --panel: #fff; --text: #202124; --muted: #5f6368; --border: #dadce0; --accent: #315efb; --danger: #b3261e; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+        header { padding: 2rem; background: var(--panel); border-bottom: 1px solid var(--border); }
+        header h1 { margin: 0 0 .5rem; font-size: 1.8rem; }
+        header p { margin: 0; color: var(--muted); max-width: 900px; line-height: 1.5; }
+        main { padding: 1.5rem 2rem 2rem; max-width: 1500px; margin: 0 auto; }
+        .toolbar, .summary, .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+        .toolbar { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+        a.button, button { appearance: none; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px; padding: .65rem .9rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+        a.button.secondary { background: #fff; color: var(--accent); }
+        select { border: 1px solid var(--border); border-radius: 8px; padding: .6rem .75rem; background: #fff; }
+        .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+        .panel h2 { margin-top: 0; font-size: 1.1rem; }
+        textarea, pre { width: 100%; min-height: 600px; max-height: 600px; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-family: "Cascadia Code", Consolas, monospace; font-size: .9rem; line-height: 1.45; overflow: auto; background: #fbfbfb; white-space: pre; }
+        textarea { resize: vertical; }
+        .summary { margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+        .metric { border: 1px solid var(--border); border-radius: 10px; padding: .75rem; background: #fff; }
+        .metric strong { display: block; font-size: .8rem; color: var(--muted); margin-bottom: .25rem; }
+        .error { color: var(--danger); background: #fceeee; border: 1px solid #f3c3c0; padding: 1rem; border-radius: 10px; margin-bottom: 1rem; }
+        .note { color: var(--muted); font-size: .9rem; }
+        @@media (max-width: 950px) { .grid { grid-template-columns: 1fr; } textarea, pre { min-height: 360px; max-height: 360px; } }
+    </style>
+</head>
+<body>
+<header>
+    <h1>IIIF Version Lab</h1>
+    <p>
+        A lightweight sample application for <strong>IIIF.Manifest.Serializer.Net</strong>.
+        Paste a Manifest, detect its IIIF Presentation version, and serialize it as Presentation API 3.0, 2.1, or 2.0.
+    </p>
+</header>
+
+<main>
+    <form method="post">
+        <div class="toolbar">
+            <a class="button secondary" href="/?sample=v2">Load legacy v2 sample</a>
+            <a class="button secondary" href="/?sample=v3">Load modern v3 sample</a>
+
+            <label>
+                Target version:
+                <select asp-for="TargetVersion">
+                    <option value="@nameof(IiifPresentationVersion.V3_0)">Presentation 3.0</option>
+                    <option value="@nameof(IiifPresentationVersion.V2_1)">Presentation 2.1</option>
+                    <option value="@nameof(IiifPresentationVersion.V2_0)">Presentation 2.0</option>
+                </select>
+            </label>
+
+            <button type="submit">Convert Manifest</button>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="error">@Model.ErrorMessage</div>
+        }
+
+        @if (Model.Result is not null)
+        {
+            <section class="summary">
+                <div class="metric"><strong>Detected version</strong>@Model.Result.DetectedVersion</div>
+                <div class="metric"><strong>Target version</strong>@Model.Result.TargetVersion</div>
+                <div class="metric"><strong>Manifest type</strong>@(Model.Result.ManifestType ?? "-")</div>
+                <div class="metric"><strong>Canvas count</strong>@Model.Result.CanvasCount</div>
+                <div class="metric"><strong>Output shape</strong>@(Model.Result.OutputUsesLegacyShape ? "Legacy 2.x" : "Modern 3.0")</div>
+                <div class="metric"><strong>Has service payloads</strong>@(Model.Result.HasServicePayloads ? "Yes" : "No")</div>
+            </section>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Result.Warning))
+            {
+                <div class="error">@Model.Result.Warning</div>
+            }
+        }
+
+        <section class="grid">
+            <div class="panel">
+                <h2>Input Manifest JSON</h2>
+                <p class="note">Paste a Presentation 2.x or 3.0 Manifest here.</p>
+                <textarea asp-for="InputJson" spellcheck="false"></textarea>
+            </div>
+
+            <div class="panel">
+                <h2>Converted Output JSON</h2>
+                <p class="note">The output is produced by <code>IiifSerializer.Serialize(..., options)</code>.</p>
+                <pre>@(Model.Result?.OutputJson ?? "Run conversion to see output here.")</pre>
+            </div>
+        </section>
+    </form>
+</main>
+</body>
+</html>
