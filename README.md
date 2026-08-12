@@ -1,12 +1,8 @@
-# IIIF.VersionLab
+# IIIF.POC.VersionLab
 
-A lightweight ASP.NET Core Razor Pages sample for demonstrating version-aware IIIF serialization with `IIIF.Manifest.Serializer.Net`.
+A proof-of-concept ASP.NET Core Razor Pages app for `IIIF.Manifest.Serializer.Net`. Paste a IIIF Presentation Manifest, detect its version, and serialize it to a chosen target version, with the original and converted JSON shown side by side.
 
-This app installs the SDK from NuGet:
-
-```xml
-<PackageReference Include="IIIF.Manifest.Serializer.Net" Version="3.0.10" />
-```
+This is a proof-of-concept repository and is free to use.
 
 ## What it demonstrates
 
@@ -19,10 +15,24 @@ This app installs the SDK from NuGet:
   - Presentation API 2.0
 - Showing original and converted JSON side by side.
 
-## Run
+## Package source
+
+The project restores from the default NuGet feed (`https://api.nuget.org/v3/index.json`); no custom feed is configured.
+
+```xml
+<PackageReference Include="IIIF.Manifest.Serializer.Net" Version="3.0.17" />
+```
+
+## Build
 
 ```bash
 dotnet restore
+dotnet build -c Release
+```
+
+## Run
+
+```bash
 dotnet run
 ```
 
@@ -36,14 +46,12 @@ If you publish a newer package version:
 dotnet add package IIIF.Manifest.Serializer.Net --version <your-version>
 ```
 
-## Main code path
+## Documentation
 
-```csharp
-var detected = IiifPresentationVersionDetector.Detect(json);
+This repository publishes generated documentation under [`docs/`](docs/README.md).
 
-var manifest = IiifSerializer.DeserializeManifest(json);
+- Pages `Types:1` `Files:4` `Diagrams:✓`
+- Samples `Types:1` `Files:1` `Diagrams:✗`
+- Services `Types:2` `Files:2` `Diagrams:✓`
 
-var outputJson = IiifSerializer.Serialize(
-    manifest,
-    new IiifSerializerOptions(IiifPresentationVersion.V3_0));
-```
+**Last generated:** 2026-08-12
