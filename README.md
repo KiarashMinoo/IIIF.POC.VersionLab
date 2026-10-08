@@ -4,6 +4,8 @@ A proof-of-concept ASP.NET Core Razor Pages app for `IIIF.Manifest.Serializer.Ne
 
 This is a proof-of-concept repository and is free to use.
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/kiarashminoo/IIIF.POC.VersionLab?utm_source=readme&utm_medium=badge)
+
 ## What it demonstrates
 
 - Detecting a Manifest's IIIF Presentation version.
