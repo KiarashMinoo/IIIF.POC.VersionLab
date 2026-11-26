@@ -57,3 +57,7 @@ This repository publishes generated documentation under [`docs/`](docs/README.md
 - Services `Types:2` `Files:2` `Diagrams:✓`
 
 **Last generated:** 2026-08-12
+
+## Author
+
+Built by [Ahmad Kiarash Minoo](https://kiarashminoo.com/). Read the [IIIF.Manifest.Serializer.Net overview](https://kiarashminoo.com/projects/iiif-manifest-serializer-net/).
