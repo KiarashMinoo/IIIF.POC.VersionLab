@@ -2,7 +2,7 @@
 
 A proof-of-concept ASP.NET Core Razor Pages app for `IIIF.Manifest.Serializer.Net`. Paste a IIIF Presentation Manifest, detect its version, and serialize it to a chosen target version, with the original and converted JSON shown side by side.
 
-This is a proof-of-concept repository and is free to use.
+This is a proof-of-concept repository, open source under the [MIT License](LICENSE).
 
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/kiarashminoo/IIIF.POC.VersionLab?utm_source=readme&utm_medium=badge)
 
@@ -61,3 +61,7 @@ This repository publishes generated documentation under [`docs/`](docs/README.md
 ## Author
 
 Built by [Ahmad Kiarash Minoo](https://kiarashminoo.com/). Read the [IIIF.Manifest.Serializer.Net overview](https://kiarashminoo.com/projects/iiif-manifest-serializer-net/).
+
+## License
+
+This repository is open source under the [MIT License](LICENSE).
